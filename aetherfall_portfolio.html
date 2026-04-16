@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AetherFallSMP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#EBF4DD;
+  --sage:#90AB8B;
+  --forest:#5A7863;
+  --dark:#3B4953;
+}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  transition:0.3s;
+}
+.dark-mode{
+  background:#1e2a2f;
+  color:#ddd;
+}
+.sidebar{
+  width:220px;
+  position:fixed;
+  height:100%;
+  background:var(--forest);
+  padding-top:20px;
+}
+.sidebar a{
+  display:block;
+  color:white;
+  padding:10px 20px;
+  text-decoration:none;
+}
+.sidebar a:hover{
+  background:var(--sage);
+}
+.content{
+  margin-left:220px;
+  padding:20px;
+}
+.hero{
+  height:100vh;
+  background:linear-gradient(120deg,var(--sage),var(--forest));
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.6s;
+}
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+.grid{
+  column-count:3;
+  column-gap:15px;
+}
+.grid img{
+  width:100%;
+  margin-bottom:15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+footer{
+  text-align:center;
+  padding:20px;
+}
+#topBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  display:none;
+}
+@media(max-width:768px){
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+  .content{
+    margin-left:0;
+  }
+  .grid{
+    column-count:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h4 class="text-center text-white">AetherFall</h4>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+  <button class="btn btn-light m-3" onclick="toggleMode()">Toggle Mode</button>
+</div>
+
+<div class="content">
+
+<section id="home" class="hero">
+  <div>
+    <h1>AetherFallSMP</h1>
+    <p>Descend into the Aether. We Rise as Legends Together.</p>
+  </div>
+</section>
+
+<section id="about" class="fade">
+  <h2>About</h2>
+  <p>AetherFallSMP is a growing Minecraft survival multiplayer server based in the Philippines.</p>
+</section>
+
+<section id="gallery" class="fade">
+  <h2>Gallery</h2>
+  <div class="grid">
+    <img src="https://picsum.photos/400/300?1">
+    <img src="https://picsum.photos/400/500?2">
+    <img src="https://picsum.photos/400/400?3">
+  </div>
+</section>
+
+<footer>
+  © 2026 AetherFallSMP
+</footer>
+
+</div>
+
+<button id="topBtn" class="btn btn-success" onclick="topFunction()">Top</button>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark-mode");
+}
+function topFunction(){
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
